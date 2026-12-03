@@ -57,7 +57,14 @@ const App = () => {
               <Route path="/landing" element={<Landing />} />
               <Route path="/landing-v2" element={<Navigate to="/landing" replace />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="/profile" element={<Profile />} />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <Profile />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="/auth" element={<Auth />} />
               <Route path="/auth/callback" element={<AuthCallback />} />
 
